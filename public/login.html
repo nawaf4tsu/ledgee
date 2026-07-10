@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sign In · Shop Ledger</title>
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#4F46E5">
+<link rel="icon" href="/images/logo-192.png" type="image/png">
+<link rel="apple-touch-icon" href="/images/logo-192.png">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="auth-wrap">
+    <div class="auth-card">
+      <img src="images/logo-64.png" alt="Shop Ledger" class="logo-dot" style="object-fit:cover;">
+      <h1>Sign in</h1>
+      <p class="sub">Welcome back — pick up where you left off.</p>
+
+      <div id="errorMsg" class="error-msg"></div>
+
+      <form id="loginForm">
+        <div class="field">
+          <label for="username">Username</label>
+          <input type="text" id="username" autocomplete="username" required>
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <input type="password" id="password" autocomplete="current-password" required>
+        </div>
+        <button type="submit" class="btn">Sign in</button>
+      </form>
+
+      <div class="switch-line">
+        New here? <a href="signup.html">Create an account</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/login.js"></script>
+  <script src="js/common.js"></script>
+</body>
+</html>

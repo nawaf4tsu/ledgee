@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shop Ledger</title>
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#4F46E5">
+<link rel="icon" href="/images/logo-192.png" type="image/png">
+<link rel="apple-touch-icon" href="/images/logo-192.png">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="top-bar">
+    <div class="brand"><img src="images/logo-64.png" alt="Shop Ledger" class="logo-dot" style="margin:0;width:30px;height:30px;object-fit:cover;"> Shop Ledger</div>
+    <div style="display:flex; align-items:center; gap:16px;">
+      <span class="who">Signed in as <strong id="whoUsername">—</strong></span>
+      <button class="logout-btn" id="logoutBtn">Sign out</button>
+    </div>
+  </div>
+
+  <div class="dash-wrap">
+    <div class="dash-grid">
+      <!-- Balance cards -->
+      <div style="display:flex; flex-direction:column; gap:16px;">
+        <div class="card balance-card">
+          <div class="label">Old Balance</div>
+          <div class="amount" id="oldBalanceAmount">₹0.00</div>
+          <div class="as-of">Opening balance, fixed at sign up</div>
+        </div>
+        <div class="card balance-card">
+          <div class="label">Daily Amount</div>
+          <div class="amount" id="dailyAmount">₹0.00</div>
+          <div class="as-of" id="asOfDate">as of —</div>
+        </div>
+      </div>
+
+      <div>
+        <!-- Quick action buttons -->
+        <div class="action-row">
+          <button type="button" class="action-btn income" id="addIncomeBtn">
+            <span class="icon">＋</span>
+            <span class="txt"><span class="t1">Add Income</span><span class="t2">Record a sale</span></span>
+          </button>
+          <button type="button" class="action-btn daily" id="dailyExpenseBtn">
+            <span class="icon">💵</span>
+            <span class="txt"><span class="t1">Paid from Daily Amount</span><span class="t2">Today's cash</span></span>
+          </button>
+          <button type="button" class="action-btn old" id="oldExpenseBtn">
+            <span class="icon">🏦</span>
+            <span class="txt"><span class="t1">Paid from Old Amount</span><span class="t2">Previous savings</span></span>
+          </button>
+        </div>
+
+        <!-- Ledger -->
+        <div class="card entry-panel">
+          <h2>Ledger</h2>
+          <div class="panel-sub">All income and expense entries, most recent first.</div>
+          <div class="ledger-table-wrap">
+            <table class="ledger">
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Note</th>
+                  <th style="text-align:right;">Amount</th>
+                  <th style="text-align:right;">Old Bal.</th>
+                  <th style="text-align:right;">Daily Amt.</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="ledgerBody"></tbody>
+            </table>
+            <div class="empty-state" id="emptyState" style="display:none;">
+              No entries yet — use the buttons above to add your first one.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Entry modal (used for income, daily-expense, old-expense) -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal-card">
+      <div class="modal-icon" id="modalIcon"></div>
+      <h3 id="modalTitle">Add entry</h3>
+      <div class="modal-sub" id="modalSub">Enter the amount and a note.</div>
+      <form id="modalForm">
+        <div class="field">
+          <label for="modalDate">Date</label>
+          <input type="date" id="modalDate" required>
+        </div>
+        <div class="field">
+          <label for="modalAmount">Amount (₹)</label>
+          <input type="number" id="modalAmount" step="0.01" min="0.01" placeholder="0.00" required>
+        </div>
+        <div class="field">
+          <label for="modalNote">Note</label>
+          <input type="text" id="modalNote" placeholder="e.g. Supplier payment" maxlength="140">
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" id="modalCancelBtn">Cancel</button>
+          <button type="submit" class="btn" id="modalSubmitBtn">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="js/dashboard.js"></script>
+  <script src="js/common.js"></script>
+</body>
+</html>
